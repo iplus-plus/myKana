@@ -1,3 +1,11 @@
+:root {
+    --detail-kanji-1: hsl(260, 100%, 7.8%);
+    --detail-kanji-2: hsl(210.1, 100%, 28.6%);
+    --main-1: hsl(213.3, 69.2%, 17.8%);
+    --main-2: hsl(212.4, 72.5%, 10%);
+    --poppins: "Poppins", sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -18,4 +26,420 @@ input {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.centering {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+body {
+    font-family: var(--poppins);
+}
+/* ==== Main Container ==== */
+.main__container {
+    position: relative;
+    min-height: 100vh;
+}
+/* ==== Modal Container ==== */
+.modal__container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+    z-index: 999;
+}
+.modal__container.show-modal__container {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.btn-close__modal {
+    background: none;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+}
+/* ==== Navbar ==== */
+.navbar {
+    padding: 1rem;
+    background: var(--main-1);
+}
+.navbar div {
+    justify-content: end;
+    gap: 1rem;
+}
+.navbar div button {
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    text-transform: capitalize;
+    color: white;
+    background: var(--detail-kanji-2);
+}
+/* ==== Modal Kana ==== */
+.kana__img {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+}
+/* ==== Main ==== */
+main {
+    padding: 1rem;
+    background: linear-gradient(to bottom, var(--main-1), var(--main-2));
+    min-height: calc(100vh - 64.79px);
+}
+.main__header {
+    justify-content: space-between;
+}
+.main__header h1 {
+    color: white;
+}
+/* ==== Select Level ==== */
+.select__container {
+    width: fit-content;
+    min-height: fit-content;
+    position: relative;
+}
+.select__result {
+    transition:
+        box-shadow 0.3s,
+        background 0.3s,
+        color 0.3s;
+    background: white;
+    padding: 0.4rem 0.6rem;
+    width: 100%;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.select__result.active-select {
+    background: hsl(from var(--main-2) h s calc(l - 10));
+    color: white;
+    box-shadow: rgba(255, 255, 255, 0.24) 0px 3px 8px;
+}
+.list__level {
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+    flex-direction: column;
+    align-items: start;
+    position: absolute;
+    margin-top: 0.6rem;
+    left: 0;
+    width: 100%;
+    border-radius: 6px;
+    transform: translateY(-5px);
+}
+.select__result svg {
+    transition: 0.3s;
+}
+.list__level li {
+    background: hsl(from var(--main-2) h s calc(l - 10));
+    width: 100%;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: white;
+}
+.list__level li:first-child {
+    border-radius: 6px 6px 0 0;
+    padding-top: 0.8rem;
+}
+.list__level li:last-child {
+    border-radius: 0 0 6px 6px;
+    padding-bottom: 0.8rem;
+}
+/* ==== Kanji List ==== */
+.kanji__list {
+    margin-block: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.2rem;
+}
+.kanji {
+    padding: 1.2rem;
+    font-size: 1.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    color: white;
+    background: hsl(from var(--main-1) h s calc(l + 10));
+    transition: 0.3s;
+    box-shadow:
+        rgba(0, 0, 0, 0.1) 0px 4px 6px -1px,
+        rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+}
+/* ==== Kanji Detail ==== */
+.modal__kanji {
+    background: rgba(0, 0, 0, 0.8);
+    position: fixed;
+    backdrop-filter: blur(8px);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    padding: 1rem;
+    z-index: 99;
+    overflow: scroll;
+}
+.detail__kanji {
+    background: linear-gradient(
+        to right top,
+        var(--detail-kanji-1),
+        var(--detail-kanji-2)
+    );
+    position: relative;
+    border-radius: 6px;
+    width: 100%;
+    padding: 1.5rem;
+    transform: scale(0.6);
+    transition: 0.3s;
+    min-height: 300px;
+}
+.detail__header {
+    justify-content: space-between;
+}
+.detail__header h3 {
+    color: hsl(from var(--detail-kanji-2) h s calc(l - 30));
+    font-weight: 600;
+}
+.basic__information {
+    gap: 1.2rem;
+    align-items: stretch;
+    justify-content: space-between;
+}
+.basic__information .right__section span {
+    font-weight: 600;
+    text-transform: capitalize;
+    font-size: 0.8rem;
+    color: hsl(208.7, 100%, 37.5%);
+}
+.basic__information .right__section p {
+    font-weight: 700;
+    color: white;
+    font-size: 1.1rem;
+    margin-top: -4px;
+}
+.kanji__character {
+    flex: 1;
+    max-width: 250px;
+    background: var(--detail-kanji-1);
+    padding-block: 1rem 0.4rem;
+    padding-inline: 0.6rem;
+    border-radius: 8px;
+}
+.kanji__character p {
+    line-height: 1.3;
+    font-size: 6rem;
+    color: hsl(from var(--detail-kanji-2) h s calc(l + 50));
+    font-weight: 700;
+}
+.basic__information span.detail__jlpt {
+    padding: 0.2rem 0.4rem;
+    background: hsla(from var(--detail-kanji-1) h s l / 0.5);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: white;
+    border-radius: 4px;
+}
+.basic__information .detail__jlpt + p {
+    font-weight: 700;
+    color: hsl(207.9, 58.8%, 47.7%);
+    font-size: 1.2rem;
+    padding-top: 0.4rem;
+}
+.basic__information .right__section {
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.kanji__meaning {
+    padding-block: 1.2rem 0.8rem;
+}
+.kanji__meaning h5 {
+    color: white;
+    font-size: 0.88rem;
+}
+.kanji__meaning p {
+    padding-top: 0.2rem;
+    color: hsl(from var(--detail-kanji-2) h s calc(l + 35));
+    font-size: 0.8rem;
+}
+.tab__list {
+    justify-content: start;
+    border-bottom: 1px solid white;
+    text-transform: capitalize;
+    gap: 1rem;
+}
+.tab__list li.active-tab {
+    border-bottom: 2px solid red;
+}
+.detail__controller {
+    justify-content: start;
+    width: 100%;
+    border-bottom: 2px solid rgba(250, 250, 250, 0.4);
+    padding: 0.4rem 0;
+}
+.detail__controller:last-child {
+    border-bottom: none;
+}
+.detail__controller span {
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    font-weight: 700;
+    border-radius: 6px 6px 0 0;
+    width: 150px;
+    color: hsl(from var(--detail-kanji-2) h s calc(l + 50));
+}
+.detail__controller p {
+    font-size: 0.9rem;
+    color: white;
+    border-radius: 0 0 6px 6px;
+    width: 40ch;
+    text-align: right;
+    font-weight: 600;
+}
+.detail__navigation {
+    padding-block: 1rem 0;
+    justify-content: space-between;
+}
+.detail__navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1.2rem;
+    border-radius: 4px;
+    background: hsl(from var(--detail-kanji-2) h s calc(l - 10));
+    color: white;
+    box-shadow: hsl(from var(--detail-kanji-1) h s l / 0.4) 0px 2px 8px 0px;
+}
+.modal__kanji.show-modal__kanji {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal__kanji.show-modal__kanji .detail__kanji {
+    transform: scale(1);
+}
+.close-modal__kanji {
+    background: none;
+    position: absolute;
+    border-radius: 6px;
+    top: 0.8rem;
+    right: 0.8rem;
+    justify-content: end;
+    color: hsl(from var(--detail-kanji-2) h s calc(l - 10));
+}
+/* ==== Pagination ==== */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0.5rem;
+    height: 40px;
+}
+.btn-nav__page {
+    padding-inline: 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(250, 250, 250, 0.2);
+    background: var(--main-1);
+    text-align: center;
+    transition: 0.3s;
+}
+.pagination div {
+    display: flex;
+    gap: 0.4rem;
+    height: 100%;
+}
+.pagination form {
+    gap: 1rem;
+}
+.pagination form input {
+    width: 60px;
+    text-align: center;
+    border-radius: 4px;
+    font-family: inherit;
+    height: 100%;
+    outline: none;
+    
+}
+/* ==== Media Queries ==== */
+@media screen and (min-width: 500px) {
+    .detail__kanji {
+        max-width: 370px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    .kanji__list {
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    }
+    .detail__kanji {
+        margin-top: 2rem;
+    }
+}
+@media screen and (max-height: 400px) {
+    .modal__kanji {
+        align-items: start;
+    }
+}
+.list__level.show-list__level {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.modal__kanji.show-modal__kanji .helper__container {
+    transform: translateX(0);
+}
+.rotate {
+    transform: rotate(180deg);
+}
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 42%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-block;
+    border-top: 4px solid #fff;
+    border-right: 4px solid transparent;
+    animation: rotation 1s linear infinite;
+}
+.loader::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border-bottom: 4px solid var(--detail-kanji-1);
+    border-left: 4px solid transparent;
+}
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
