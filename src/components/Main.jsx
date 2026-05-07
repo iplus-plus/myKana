@@ -4,6 +4,7 @@ import useToggle from "../hooks/useToggle";
 import SelectLevel from "./SelectLevel";
 import DetailKanji from "./DetailKanji";
 import Pagination from "./Pagination";
+import Loader from "./Loader";
 import fetchData from "../utils/fetchData";
 
 const Main = ({ kanjiToggle }) => {
@@ -29,7 +30,7 @@ kanji/jlpt-${level}`),
     return (
         <>
             <DetailKanji
-            totalPage={totalPage}
+                totalPage={totalPage}
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
                 currentData={currentData}
@@ -45,7 +46,7 @@ kanji/jlpt-${level}`),
                         <SelectLevel level={level} setLevel={setLevel} />
                     </div>
                     <div className="kanji__list">
-                        {isPending && "loading..."}
+                        {isPending && <Loader />}
                         {currentData?.map((item, i) => (
                             <div
                                 onClick={() => {

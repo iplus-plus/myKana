@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import useToggle from "../hooks/useToggle";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronDown, CircleCheck } from "lucide-react";
 
 const SelectLevel = ({ setLevel, level }) => {
     const { toggle, open, close, switchToggle } = useToggle(false);
@@ -19,14 +19,16 @@ const SelectLevel = ({ setLevel, level }) => {
         };
     }, [toggle]);
     return (
-        <div ref={selectRef} className={`select__container`}>
+        <div
+            ref={selectRef}
+            className={`select__container ${toggle ? "active-select" : ""}`}
+        >
             <div
                 onClick={e => {
                     switchToggle();
                     e.stopPropagation();
                 }}
-                className={`select__result flex ${
-                    toggle ? "active-select" : ""
+                className={`select__result flex 
                 }`}
             >
                 N{level}
@@ -45,7 +47,7 @@ const SelectLevel = ({ setLevel, level }) => {
                         }}
                         key={item}
                     >
-                        N{item}
+                        N{item} {item === level && <CircleCheck size={14} />}
                     </li>
                 ))}
             </ul>

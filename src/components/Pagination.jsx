@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { ChevronRight, ChevronLeft } from "lucide-react";
 const Pagination = ({ pagination }) => {
     const { currentPage, setCurrentPage, totalPage } = pagination;
     return (
@@ -30,11 +30,11 @@ const ButtonNav = ({ currentPage, setCurrentPage, action, totalPage }) => {
     };
     return (
         <button
-            className="btn-nav__page"
+            className="btn-nav__page flex"
             disabled={currentPage === (action === "next" ? totalPage : 1)}
             onClick={handleClick}
         >
-            {action}
+            {action === "next" ? <ChevronRight /> : <ChevronLeft />}
         </button>
     );
 };
@@ -46,6 +46,11 @@ const GoTo = ({ currentPage, setCurrentPage, totalPage }) => {
         if (!value) return;
         if (value > totalPage) {
             setCurrentPage(Number(totalPage));
+            setValue("");
+            return;
+        }
+        if (value <= 0) {
+            setCurrentPage(Number(1));
             setValue("");
             return;
         }

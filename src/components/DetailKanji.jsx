@@ -29,10 +29,12 @@ const DetailKanji = ({
         };
     }, [kanjiToggle.toggle]);
     const handleClose = () => {
-        setTimeout(() => {
+        const closeTimeout = setTimeout(() => {
             setKanji(undefined);
         }, 300);
         kanjiToggle.close();
+
+        
     };
 
     return (
@@ -157,7 +159,6 @@ const DetailNavigation = ({
                 onClick={handleNext}
             >
                 <ArrowRight />
-                
             </button>
         </div>
     );
